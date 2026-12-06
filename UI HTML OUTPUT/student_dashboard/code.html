@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — SkillBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2DFFF',
+        'on-secondary-container': '#140F54',
+        'tertiary': '#7E3000',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCC',
+        'on-tertiary-container': '#351000',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#78350F',
+        'star': '#F59E0B',
+        'error': '#BE0037',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFF1F2',
+        'on-error-container': '#9F1239',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (Desktop) + Mobile Top Bar -->
+    <aside class="lg:w-64 lg:min-h-[1024px] bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-4 lg:p-6 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <a href="../landing-home/SkillBridgeHome.html" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">SkillBridge</span>
+          </a>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Student</span>
+        </div>
+
+        <nav aria-label="Student workspace" class="flex lg:flex-col gap-1.5 overflow-x-auto">
+          <button type="button" data-student-nav="bookings" class="flex items-center gap-2.5 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            My Bookings
+          </button>
+          <button type="button" data-student-nav="profile" class="flex items-center gap-2.5 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            Profile Settings
+          </button>
+          <a href="../browse-tutors/BrowseTutors.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            Browse Tutors
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-3 p-5 border-t border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNuOAazZaLxPy4lkbShl2F8RceMLiV-XUOQ272xcUPBa5GkMUAeVjSTNZO0fQAlqUTpeQIojI0eqKTxbah5-OoQ96k_sNQskaHOKQ7RbHiD9LzKKoC3VVGGWVNOzG-rz_7ZPZ-AqTvO697S5AtiMa7GdqLZvpX4itlBgMeCq6CRDlM_B8wEtos8KOt5o5MesqtWhYzkXFJt9xhT_V-wmFBayrZ04tbXA1l9Z1Ye1QgLoy95k5pUxvPow" alt="Jordan Patel" class="w-10 h-10 rounded-full object-cover border border-outline-variant">
+        <div class="min-w-0">
+          <p class="font-title text-title-md text-on-surface truncate">Jordan Patel</p>
+          <p class="font-body text-body-sm text-on-surface-variant truncate">jordan.patel@university.edu</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+      <!-- Bookings Section (/dashboard, /dashboard/bookings) -->
+      <section id="student-bookings-view" class="flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">My Sessions</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage upcoming sessions, cancel if needed, and review completed lessons.</p>
+          </div>
+          <a href="../browse-tutors/BrowseTutors.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 shadow-sm self-start">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            Book New Session
+          </a>
+        </div>
+
+        <!-- Status Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-outline-variant pb-3" role="tablist" aria-label="Booking status filter">
+          <button type="button" role="tab" aria-selected="true" data-status-filter="ALL" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">ALL (4)</button>
+          <button type="button" role="tab" aria-selected="false" data-status-filter="CONFIRMED" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md">CONFIRMED (2)</button>
+          <button type="button" role="tab" aria-selected="false" data-status-filter="COMPLETED" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md">COMPLETED (1)</button>
+          <button type="button" role="tab" aria-selected="false" data-status-filter="CANCELLED" class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md">CANCELLED (1)</button>
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low/60">
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Tutor</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Subject</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Date &amp; Time</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Total</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr data-booking-status="CONFIRMED" class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHWXs7PYVXIJJgcJXt5lwfUylMUth3o680yHS4OK5l9goHMjsLxMZHNjaIY0pe75VDYfT8_ZCadOwhYAu1tMaJ6_02j3f8N4XH96-PX4APdmtM8cEv7dAgGB3BNg79A5zg_Og0xhE235EnyYUnI4nY4jkvRrTNZOCZQwqQ3QearX8sFCCeF6O6haLU3t2G4gSXc4KUEOtbWRtwbqRmNmAc0BzQ_VTOfAo1M7MzF0PT7axfGXs" alt="Dr. Maya Lin" class="w-8 h-8 rounded-full object-cover">
+                    <span class="font-body text-body-md font-medium text-on-surface">Dr. Maya Lin</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Linear Algebra</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Dec 07 · 10:00–11:30</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$97.50</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">CONFIRMED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-md hover:bg-error hover:text-on-error transition-colors">Cancel</button>
+                </td>
+              </tr>
+
+              <tr data-booking-status="CONFIRMED" class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQXKZZlF-EJiW6olho0ngEM4vVhFKMRV6u-VW4ntAkUVledZQ-wK12xKOEQBy-VZ2byCAEa6tOAtQyyDwmUsS7y4KFiMu6fy_9NlQiX4Ysa44tC7L7Z6aUq0AWM_FhYhgmL6Gcwcf9c5q4fdGple95FK-FGzPp0jdTt_uyG-mltXEu06IPmSPZtXN59B-b5DS-zKriA5_0BWv1Dx-1lPfZN6ftlvMbMjQwkh5qMWk0xGJhb7_4" alt="Marcus Vance" class="w-8 h-8 rounded-full object-cover">
+                    <span class="font-body text-body-md font-medium text-on-surface">Marcus Vance</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Algorithms in Python</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Dec 09 · 15:00–16:00</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$80.00</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">CONFIRMED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-md hover:bg-error hover:text-on-error transition-colors">Cancel</button>
+                </td>
+              </tr>
+
+              <tr data-booking-status="COMPLETED" class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv5H9cOCfAndcpWLjw1jAbb8O4SJ_3vzR5JqMIvb9T5BvCJHlZKrv1KeiVlnITG5p_DZK2Kb_EIABT6sEhrWrgSNlYw3bIFRomPxTu3Sk0ypjUMOym1cT2ZPQt_OP9NiJsPeUaFikO9JVVJpnToVv_-LlxGgJby2QEtfpYHXiI_AhDF_8lfjGfKN75JeizjzaqwrxDylproopDFcbYT0T2gTanAzAfVtNC8ZngFnMCtJt_njgY" alt="Elena Morales" class="w-8 h-8 rounded-full object-cover">
+                    <span class="font-body text-body-md font-medium text-on-surface">Elena Morales</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Conversational Spanish</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Nov 29 · 13:00–14:00</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$48.00</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">COMPLETED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <button type="button" id="open-review-modal" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 whitespace-nowrap">Leave Review</button>
+                </td>
+              </tr>
+
+              <tr data-booking-status="CANCELLED" class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_FQXkPo5x7_dngRo_EW0VE2ZXlXAZJIqxZGwEjTkcSiFRy6q3sTE0xQMsSJymNVpG0ySdtxzZthGIBI8TekvBLv_2otf41CSjUgRAs1EYK_fgCS8fnd1z6ucTIsMHdV7LdnOL4XysIwdQaGRoAGNocb-8ga7uPKJYxBNvKKl31ifbxFwR5l617vt4DIzqhPw_nemfGkcOKXGyTj6j90-HVuDX-aMeCc_48ViNSrTf8Cpf7_o" alt="Dr. Liam O&#39;Connor" class="w-8 h-8 rounded-full object-cover">
+                    <span class="font-body text-body-md font-medium text-on-surface">Dr. Liam O&#39;Connor</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">AP Physics Mechanics</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Nov 22 · 11:00–12:00</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$70.00</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-md">CANCELLED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <a href="../tutor-profile/TutorProfileBooking.html" class="font-label text-label-md text-primary hover:underline">Rebook</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Profile Settings Section (/dashboard/profile) -->
+      <section id="student-profile-view" class="hidden flex flex-col gap-6">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Profile Settings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Keep your contact details and avatar up to date for your tutors.</p>
+        </div>
+
+        <form class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm max-w-2xl flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNuOAazZaLxPy4lkbShl2F8RceMLiV-XUOQ272xcUPBa5GkMUAeVjSTNZO0fQAlqUTpeQIojI0eqKTxbah5-OoQ96k_sNQskaHOKQ7RbHiD9LzKKoC3VVGGWVNOzG-rz_7ZPZ-AqTvO697S5AtiMa7GdqLZvpX4itlBgMeCq6CRDlM_B8wEtos8KOt5o5MesqtWhYzkXFJt9xhT_V-wmFBayrZ04tbXA1l9Z1Ye1QgLoy95k5pUxvPow" alt="Jordan Patel" class="w-16 h-16 rounded-full object-cover border border-outline-variant">
+            <div class="flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface">Profile Avatar</span>
+              <input type="url" value="../../images/student_jordan.jpg" aria-label="Avatar URL" class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface-variant w-64 sm:w-80">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Full Name</span>
+              <input type="text" value="Jordan Patel" class="px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Phone Number</span>
+              <input type="tel" value="+1 (415) 555-0194" class="px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+            </label>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 shadow-sm">Save Profile</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Leave Review Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 max-w-md w-full shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 id="review-modal-title" class="font-headline text-headline-sm text-on-surface">Review Elena Morales</h2>
+        <button type="button" id="close-review-modal" aria-label="Close modal" class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant">Session: Conversational Spanish · Nov 29</p>
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Rating (1–5 stars)</span>
+        <div class="flex items-center gap-1 text-star">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        </div>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Comment</span>
+        <textarea rows="3" placeholder="Share how the session helped you..." class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"></textarea>
+      </label>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="cancel-review-modal" class="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Cancel</button>
+        <button type="button" id="submit-review-modal" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const navBtns = document.querySelectorAll('[data-student-nav]');
+    const bookingsView = document.getElementById('student-bookings-view');
+    const profileView = document.getElementById('student-profile-view');
+
+    navBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-student-nav');
+        navBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'flex items-center gap-2.5 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap'
+            : 'flex items-center gap-2.5 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg whitespace-nowrap';
+        });
+        if (target === 'bookings') {
+          bookingsView.classList.remove('hidden');
+          profileView.classList.add('hidden');
+        } else {
+          profileView.classList.remove('hidden');
+          bookingsView.classList.add('hidden');
+        }
+      });
+    });
+
+    const filterBtns = document.querySelectorAll('[data-status-filter]');
+    const rows = document.querySelectorAll('tbody tr[data-booking-status]');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const status = btn.getAttribute('data-status-filter');
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        });
+        rows.forEach((r) => {
+          if (status === 'ALL' || r.getAttribute('data-booking-status') === status) {
+            r.classList.remove('hidden');
+          } else {
+            r.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById('review-modal');
+    const openModal = document.getElementById('open-review-modal');
+    const closeModalBtns = [document.getElementById('close-review-modal'), document.getElementById('cancel-review-modal'), document.getElementById('submit-review-modal')];
+    if (openModal && modal) {
+      openModal.addEventListener('click', () => modal.classList.remove('hidden'));
+      closeModalBtns.forEach((b) => b && b.addEventListener('click', () => modal.classList.add('hidden')));
+    }
+  </script>
+
+
+</body></html>

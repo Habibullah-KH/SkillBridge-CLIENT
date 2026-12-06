@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutor Dashboard — SkillBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2DFFF',
+        'on-secondary-container': '#140F54',
+        'tertiary': '#7E3000',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCC',
+        'on-tertiary-container': '#351000',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#78350F',
+        'star': '#F59E0B',
+        'error': '#BE0037',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFF1F2',
+        'on-error-container': '#9F1239',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="lg:w-64 lg:min-h-[1024px] bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-4 lg:p-6 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <a href="../landing-home/SkillBridgeHome.html" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">SkillBridge</span>
+          </a>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Tutor</span>
+        </div>
+
+        <nav aria-label="Tutor workspace" class="flex lg:flex-col gap-1.5 overflow-x-auto">
+          <button type="button" data-tutor-nav="overview" class="flex items-center gap-2.5 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            Overview &amp; Sessions
+          </button>
+          <button type="button" data-tutor-nav="availability" class="flex items-center gap-2.5 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            Availability
+          </button>
+          <button type="button" data-tutor-nav="profile" class="flex items-center gap-2.5 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_square</span>
+            Tutor Profile
+          </button>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-3 p-5 border-t border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHWXs7PYVXIJJgcJXt5lwfUylMUth3o680yHS4OK5l9goHMjsLxMZHNjaIY0pe75VDYfT8_ZCadOwhYAu1tMaJ6_02j3f8N4XH96-PX4APdmtM8cEv7dAgGB3BNg79A5zg_Og0xhE235EnyYUnI4nY4jkvRrTNZOCZQwqQ3QearX8sFCCeF6O6haLU3t2G4gSXc4KUEOtbWRtwbqRmNmAc0BzQ_VTOfAo1M7MzF0PT7axfGXs" alt="Dr. Maya Lin" class="w-10 h-10 rounded-full object-cover border border-outline-variant">
+        <div class="min-w-0">
+          <p class="font-title text-title-md text-on-surface truncate">Dr. Maya Lin</p>
+          <p class="font-body text-body-sm text-on-surface-variant truncate">$65.00/hr · Mathematics</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+      <!-- Overview & Teaching Bookings (/tutor/dashboard) -->
+      <section id="tutor-overview-view" class="flex flex-col gap-6">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Tutor Dashboard</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Track teaching sessions, earnings, and student ratings.</p>
+        </div>
+
+        <!-- 5 KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Total Sessions</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">142</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Completed</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">128</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Upcoming</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums">6</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Total Earnings</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">$8,320</span>
+          </article>
+          <article class="col-span-2 sm:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface-variant">Average Rating</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums flex items-center gap-1">
+              4.9 <span class="material-symbols-outlined text-[20px] text-star" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </span>
+          </article>
+        </div>
+
+        <!-- Teaching Bookings Table -->
+        <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm">
+          <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Teaching Bookings</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Mark sessions completed once taught</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low/60">
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Student</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Subject</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Schedule</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Earnings</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5 font-body text-body-md font-medium text-on-surface">Jordan Patel</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Linear Algebra</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Dec 07 · 10:00–11:30</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$97.50</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">CONFIRMED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 whitespace-nowrap">Mark Completed</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5 font-body text-body-md font-medium text-on-surface">Hannah Brooks</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Calculus II</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Dec 08 · 14:00–15:00</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$65.00</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">CONFIRMED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 whitespace-nowrap">Mark Completed</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-3.5 font-body text-body-md font-medium text-on-surface">Ethan Kim</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Probability</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">Nov 30 · 11:00–12:00</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums">$65.00</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">COMPLETED</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <span class="font-body text-body-sm text-on-surface-variant">Paid out</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Weekly Availability Slot Builder (/tutor/availability) -->
+      <section id="tutor-availability-view" class="hidden flex flex-col gap-6">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Weekly Availability</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Define open teaching windows for students to book.</p>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-5 max-w-3xl">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Day</span>
+              <select class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Start Time</span>
+              <input type="time" value="09:00" class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">End Time</span>
+              <input type="time" value="14:00" class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md">
+            </label>
+            <button type="button" class="px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Add Slot</button>
+          </div>
+
+          <div class="divide-y divide-outline-variant border-t border-outline-variant pt-2">
+            <div class="py-3 flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <span class="font-label text-label-lg text-on-surface w-28">Monday</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums">09:00 – 14:00</span>
+              </div>
+              <button type="button" class="font-label text-label-md text-on-error-container hover:underline">Remove</button>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <span class="font-label text-label-lg text-on-surface w-28">Wednesday</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums">10:00 – 16:00</span>
+              </div>
+              <button type="button" class="font-label text-label-md text-on-error-container hover:underline">Remove</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tutor Profile Editor (/tutor/profile) -->
+      <section id="tutor-profile-view" class="hidden flex flex-col gap-6">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Tutor Profile</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Update your public marketplace listing details.</p>
+        </div>
+
+        <form class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm max-w-3xl flex flex-col gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Category</span>
+              <select class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md">
+                <option selected>Mathematics</option>
+                <option>Computer Science</option>
+                <option>Languages</option>
+              </select>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Hourly Rate ($)</span>
+                <input type="number" value="65" class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Experience (yrs)</span>
+                <input type="number" value="8" class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md">
+              </label>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Headline</span>
+            <input type="text" value="PhD in Applied Mathematics · University Lecturer &amp; AP Calculus Specialist" class="px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Bio</span>
+            <textarea rows="3" class="px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md">I have taught undergraduate calculus and linear algebra for eight years and mentored over 200 students through university midterms, finals, and AP exams.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Subjects (comma-separated)</span>
+            <input type="text" value="Calculus I &amp; II, Linear Algebra, Probability &amp; Statistics, Differential Equations" class="px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md">
+          </label>
+
+          <div class="pt-2">
+            <button type="button" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 shadow-sm">Save Tutor Profile</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const tutorNavBtns = document.querySelectorAll('[data-tutor-nav]');
+    const tutorViews = {
+      overview: document.getElementById('tutor-overview-view'),
+      availability: document.getElementById('tutor-availability-view'),
+      profile: document.getElementById('tutor-profile-view')
+    };
+
+    tutorNavBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tutor-nav');
+        tutorNavBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'flex items-center gap-2.5 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap'
+            : 'flex items-center gap-2.5 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg whitespace-nowrap';
+        });
+        Object.entries(tutorViews).forEach(([k, el]) => {
+          if (k === target) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

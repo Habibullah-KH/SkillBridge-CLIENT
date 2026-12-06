@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge — Connect with Expert Tutors, Learn Anything</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2DFFF',
+        'on-secondary-container': '#140F54',
+        'tertiary': '#7E3000',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCC',
+        'on-tertiary-container': '#351000',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#78350F',
+        'star': '#F59E0B',
+        'error': '#BE0037',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFF1F2',
+        'on-error-container': '#9F1239',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shared Public Shell) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../landing-home/SkillBridgeHome.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">SkillBridge</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+            <a href="../browse-tutors/BrowseTutors.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Browse Tutors</span>
+            </a>
+            <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">How It Works</span>
+            </a>
+            <a href="#categories" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Subjects</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-3">
+            <a href="../auth-flow/AuthSignInRegister.html" class="px-4 py-2 rounded font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </a>
+            <a href="../auth-flow/AuthSignInRegister.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+            </a>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-4 flex flex-col gap-3">
+        <a href="../browse-tutors/BrowseTutors.html" class="py-2 font-label text-label-lg text-on-surface">Browse Tutors</a>
+        <a href="#how-it-works" class="py-2 font-label text-label-lg text-on-surface-variant">How It Works</a>
+        <a href="#categories" class="py-2 font-label text-label-lg text-on-surface-variant">Subjects</a>
+        <div class="pt-3 border-t border-outline-variant flex items-center gap-3">
+          <a href="../auth-flow/AuthSignInRegister.html" class="flex-1 text-center py-2.5 rounded border border-outline-variant font-label text-label-lg text-on-surface">Sign In</a>
+          <a href="../auth-flow/AuthSignInRegister.html" class="flex-1 text-center py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-surface-container-lowest border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container">
+              <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">1,400+ vetted 1-on-1 tutors available this week</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Connect with Expert Tutors, Learn Anything
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Book personalized 1-on-1 sessions with verified university educators, software engineers, and language specialists. Transparent hourly rates, instant scheduling, and real student reviews.
+            </p>
+
+            <!-- Hero Search Bar -->
+            <form action="../browse-tutors/BrowseTutors.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-2 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-2xl">
+              <div class="relative flex-1 flex items-center">
+                <span class="material-symbols-outlined text-outline text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" aria-label="Search subject or keyword" placeholder="What do you want to learn? (e.g. Calculus, Python, Spanish)" class="w-full pl-10 pr-3 py-2.5 rounded border-0 bg-transparent text-on-surface placeholder:text-outline font-body text-body-md focus:ring-0">
+              </div>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change shadow-sm shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Find a Tutor</span>
+              </button>
+            </form>
+
+            <!-- Category Quick-Pick Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Popular:</span>
+              <a href="../browse-tutors/BrowseTutors.html" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md hover:opacity-90 transition-opacity">Calculus</a>
+              <a href="../browse-tutors/BrowseTutors.html" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors">Python &amp; AI</a>
+              <a href="../browse-tutors/BrowseTutors.html" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors">Conversational Spanish</a>
+              <a href="../browse-tutors/BrowseTutors.html" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors">Organic Chemistry</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-lg overflow-hidden border border-outline-variant shadow-sm bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUaahXAxxVlT2PsaI64dN-IhmND3yKSAwU1cwLzxR2F42QjXgx69QjWzLGvqBcN88--BbuPb3YsAIujWkT1QgVRYhZe6cHMOWRZsTOJCffslZTVQDk0ezwlM0oZgkVLiAHFeDTa2Gy8p6JQVErmf-lTgY4HKHitkyvWOsvtZwSuvda91MUvqHbnvIa_rjmcFdECYwMOYmRxafkQJbs5fKZdS_orGvkK6Hhwlo8ex39tLphRcM7l4aH" alt="Student having a focused 1-on-1 online tutoring session on a laptop" class="w-full h-72 sm:h-80 lg:h-96 object-cover">
+              <div class="p-4 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHWXs7PYVXIJJgcJXt5lwfUylMUth3o680yHS4OK5l9goHMjsLxMZHNjaIY0pe75VDYfT8_ZCadOwhYAu1tMaJ6_02j3f8N4XH96-PX4APdmtM8cEv7dAgGB3BNg79A5zg_Og0xhE235EnyYUnI4nY4jkvRrTNZOCZQwqQ3QearX8sFCCeF6O6haLU3t2G4gSXc4KUEOtbWRtwbqRmNmAc0BzQ_VTOfAo1M7MzF0PT7axfGXs" alt="Dr. Maya Lin" class="w-10 h-10 rounded-full object-cover border border-outline-variant">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dr. Maya Lin</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Applied Calculus · 4.9 ★</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Available Today</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subject Categories Grid -->
+      <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="flex flex-col gap-1.5">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Explore Subject Categories</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Filter by discipline to match with specialists ready to teach at your pace.</p>
+          </div>
+          <a href="../browse-tutors/BrowseTutors.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+            <span data-design-text-token="label-lg">View all subjects</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <a href="../browse-tutors/BrowseTutors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 hover:border-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">318 tutors</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Mathematics</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Calculus, linear algebra, statistics, and competition math prep.</p>
+            </div>
+          </a>
+
+          <a href="../browse-tutors/BrowseTutors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 hover:border-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">code</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">284 tutors</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Computer Science</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Python, data structures, full-stack web dev, and machine learning.</p>
+            </div>
+          </a>
+
+          <a href="../browse-tutors/BrowseTutors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 hover:border-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">translate</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">245 tutors</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Languages</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Spanish, French, Mandarin, Japanese, and academic ESL.</p>
+            </div>
+          </a>
+
+          <a href="../browse-tutors/BrowseTutors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 hover:border-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">science</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">196 tutors</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Physics &amp; Chemistry</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mechanics, electromagnetism, organic chemistry, and AP lab review.</p>
+            </div>
+          </a>
+
+          <a href="../browse-tutors/BrowseTutors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 hover:border-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">analytics</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">164 tutors</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Business &amp; Economics</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Microeconomics, financial accounting, Excel modeling, and GMAT.</p>
+            </div>
+          </a>
+
+          <a href="../browse-tutors/BrowseTutors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 hover:border-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">palette</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">118 tutors</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Design &amp; Writing</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">UI/UX portfolio critique, academic essays, and Figma fundamentals.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Tutors Showcase -->
+      <section class="bg-surface-container-low/60 border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div class="flex flex-col gap-1.5">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Featured Tutors</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Top-rated educators with verified credentials and open weekly slots.</p>
+            </div>
+            <a href="../browse-tutors/BrowseTutors.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+              <span data-design-text-token="label-lg">Browse all tutors</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Tutor Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHWXs7PYVXIJJgcJXt5lwfUylMUth3o680yHS4OK5l9goHMjsLxMZHNjaIY0pe75VDYfT8_ZCadOwhYAu1tMaJ6_02j3f8N4XH96-PX4APdmtM8cEv7dAgGB3BNg79A5zg_Og0xhE235EnyYUnI4nY4jkvRrTNZOCZQwqQ3QearX8sFCCeF6O6haLU3t2G4gSXc4KUEOtbWRtwbqRmNmAc0BzQ_VTOfAo1M7MzF0PT7axfGXs" alt="Dr. Maya Lin" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                    <div>
+                      <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Dr. Maya Lin</h3>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Mathematics</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-[14px] text-star" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    FEATURED
+                  </span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">PhD in Applied Mathematics · 8 yrs university &amp; AP Calculus coaching.</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Calculus</span>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Linear Algebra</span>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Statistics</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-star" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <strong>4.9</strong> <span class="text-on-surface-variant">(84 reviews)</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$65/hr</span>
+                </div>
+                <a href="../tutor-profile/TutorProfileBooking.html" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Profile</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Tutor Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQXKZZlF-EJiW6olho0ngEM4vVhFKMRV6u-VW4ntAkUVledZQ-wK12xKOEQBy-VZ2byCAEa6tOAtQyyDwmUsS7y4KFiMu6fy_9NlQiX4Ysa44tC7L7Z6aUq0AWM_FhYhgmL6Gcwcf9c5q4fdGple95FK-FGzPp0jdTt_uyG-mltXEu06IPmSPZtXN59B-b5DS-zKriA5_0BWv1Dx-1lPfZN6ftlvMbMjQwkh5qMWk0xGJhb7_4" alt="Marcus Vance" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                    <div>
+                      <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Marcus Vance</h3>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Computer Science</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-[14px] text-star" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    FEATURED
+                  </span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Senior Staff Engineer · Algorithms, Python &amp; technical interview prep.</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Python</span>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Algorithms</span>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">TypeScript</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-star" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <strong>4.9</strong> <span class="text-on-surface-variant">(112 reviews)</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$80/hr</span>
+                </div>
+                <a href="../tutor-profile/TutorProfileBooking.html" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Profile</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Tutor Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv5H9cOCfAndcpWLjw1jAbb8O4SJ_3vzR5JqMIvb9T5BvCJHlZKrv1KeiVlnITG5p_DZK2Kb_EIABT6sEhrWrgSNlYw3bIFRomPxTu3Sk0ypjUMOym1cT2ZPQt_OP9NiJsPeUaFikO9JVVJpnToVv_-LlxGgJby2QEtfpYHXiI_AhDF_8lfjGfKN75JeizjzaqwrxDylproopDFcbYT0T2gTanAzAfVtNC8ZngFnMCtJt_njgY" alt="Elena Morales" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                    <div>
+                      <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Elena Morales</h3>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Languages</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">VERIFIED</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Certified DELE Examiner · Conversational fluency &amp; business Spanish.</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Spanish</span>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">DELE Prep</span>
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Literature</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-star" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <strong>4.8</strong> <span class="text-on-surface-variant">(67 reviews)</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$48/hr</span>
+                </div>
+                <a href="../tutor-profile/TutorProfileBooking.html" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Profile</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (Student & Tutor Journeys) -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col gap-1.5">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How SkillBridge Works</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Built for focused 1-on-1 learning and effortless teaching schedules.</p>
+          </div>
+          <div class="inline-flex p-1 rounded bg-surface-container-low border border-outline-variant self-start" role="tablist" aria-label="Journey switcher">
+            <button type="button" role="tab" aria-selected="true" data-journey-tab="student" class="px-4 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors">For Students</button>
+            <button type="button" role="tab" aria-selected="false" data-journey-tab="tutor" class="px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">For Tutors</button>
+          </div>
+        </div>
+
+        <!-- Student Journey -->
+        <div id="journey-student" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_search</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Find your subject match</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Filter by subject, hourly rate, and verified student ratings to compare tutors side by side.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_clock</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Book an open time slot</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pick a date and time from the tutor&#39;s live weekly schedule with instant conflict checks.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Learn and leave a review</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Track upcoming and completed sessions in your dashboard and rate each completed lesson.</p>
+          </div>
+        </div>
+
+        <!-- Tutor Journey -->
+        <div id="journey-tutor" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Create your tutor profile</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Set your category, subjects, teaching bio, and hourly rate with zero listing fees.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Publish weekly availability</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Add recurring day and hour windows so students can book confirmed sessions directly.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <span class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Teach and track earnings</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mark sessions completed after each lesson and monitor ratings and total earnings.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">SkillBridge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">· Connect with Expert Tutors, Learn Anything</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="../browse-tutors/BrowseTutors.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Browse Tutors</a>
+          <a href="../auth-flow/AuthSignInRegister.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Become a Tutor</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Student Portal</a>
+          <a href="../tutor-dashboard/TutorDashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Tutor Portal</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const journeyTabs = document.querySelectorAll('[data-journey-tab]');
+    const studentPanel = document.getElementById('journey-student');
+    const tutorPanel = document.getElementById('journey-tutor');
+    journeyTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-journey-tab');
+        journeyTabs.forEach((t) => {
+          const active = t.getAttribute('data-journey-tab') === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'px-4 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors'
+            : 'px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors';
+        });
+        if (target === 'student') {
+          studentPanel.classList.remove('hidden');
+          tutorPanel.classList.add('hidden');
+        } else {
+          tutorPanel.classList.remove('hidden');
+          studentPanel.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
