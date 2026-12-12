@@ -16,7 +16,20 @@ export default function TutorProfilePage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const existing = user?.tutorProfile;
+  const tutorProfileQuery = useQuery({
+    queryKey: ["tutor", user?.id, "self-profile"],
+    queryFn: async () => {
+      try {
+        return (await publicApi.getTutorById(user!.id)).data;
+      } catch {
+        return null;
+      }
+    },
+    enabled: Boolean(user?.id),
+    retry: false,
+  });
+
+  const existing = tutorProfileQuery.data ?? user?.tutorProfile;
 
   const categoriesQuery = useQuery({
     queryKey: ["categories"],

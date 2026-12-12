@@ -9,7 +9,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { APP_BASE_URL, authClient } from "@/lib/auth-client";
+import { authClient, getAppOrigin } from "@/lib/auth-client";
 
 type VerifyState = "pending" | "verifying" | "verified" | "error";
 
@@ -70,7 +70,7 @@ function VerifyEmailContent() {
     try {
       const res = await authClient.sendVerificationEmail({
         email: email.trim(),
-        callbackURL: `${APP_BASE_URL}/verify-email`,
+        callbackURL: `${getAppOrigin()}/verify-email`,
       });
       if (res.error) {
         toast.error(res.error.message || "Could not resend verification email.");

@@ -23,12 +23,19 @@ export default function TutorAvailabilityPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const tutorId = user?.tutorProfile?.id;
+  const tutorUserId = user?.id;
 
   const tutorDetailQuery = useQuery({
-    queryKey: ["tutor", tutorId, "self-availability"],
-    queryFn: async () => (await publicApi.getTutorById(tutorId as string)).data,
-    enabled: Boolean(tutorId),
+    queryKey: ["tutor", tutorUserId, "self-availability"],
+    queryFn: async () => {
+      try {
+        return (await publicApi.getTutorById(tutorUserId as string)).data;
+      } catch {
+        return null;
+      }
+    },
+    enabled: Boolean(tutorUserId),
+    retry: false,
   });
 
   const [draftSlots, setDraftSlots] = React.useState<AvailabilitySlot[] | null>(null);
@@ -38,7 +45,7 @@ export default function TutorAvailabilityPage() {
   const [editingIndex, setEditingIndex] = React.useState<number | null>(null);
   const [slotError, setSlotError] = React.useState<string | null>(null);
 
-  const tutorProfile = user?.tutorProfile;
+  const tutorProfile = tutorDetailQuery.data ?? user?.tutorProfile;
   const serverSlots: AvailabilitySlot[] = (
     tutorDetailQuery.data
       ? getTutorAvailability(tutorDetailQuery.data)
@@ -138,7 +145,7 @@ export default function TutorAvailabilityPage() {
     setSlotError(null);
   }
 
-  if (!user?.tutorProfile) {
+  if (!tutorDetailQuery.isLoading && !tutorProfile) {
     return (
       <div className="flex flex-col gap-6">
         <div>
@@ -303,7 +310,7 @@ export default function TutorAvailabilityPage() {
 
         <div className="pt-2 border-t border-outline-variant flex items-center justify-between gap-3">
           <Link
-            href={`/tutors/${user.tutorProfile.id}`}
+            href={`/tutors/${user?.id ?? ""}`}
             className="font-semibold text-xs text-primary hover:underline"
           >
             Preview public profile →

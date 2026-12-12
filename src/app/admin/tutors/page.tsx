@@ -11,7 +11,12 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { FeaturedBadge, VerifiedBadge } from "@/components/shared/status-badge";
 import { adminApi, getErrorMessage, publicApi } from "@/lib/api";
-import { formatCurrency, getTutorRating, isTutorFeatured } from "@/lib/format";
+import {
+  formatCurrency,
+  getTutorRating,
+  getTutorRouteId,
+  isTutorFeatured,
+} from "@/lib/format";
 import type { TutorProfile } from "@/types";
 
 export default function AdminTutorsModerationPage() {
@@ -173,7 +178,7 @@ export default function AdminTutorsModerationPage() {
                   <tr key={tutor.id} className="hover:bg-surface-container-low/40">
                     <td className="px-4 py-3.5">
                       <Link
-                        href={`/tutors/${tutor.id}`}
+                        href={`/tutors/${getTutorRouteId(tutor)}`}
                         className="font-medium text-sm text-on-surface hover:text-primary"
                       >
                         {tutor.user?.name || "Tutor"}

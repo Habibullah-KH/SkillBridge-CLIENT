@@ -8,6 +8,7 @@ import {
   getInitials,
   getTutorRating,
   getTutorReviewCount,
+  getTutorRouteId,
   isTutorFeatured,
 } from "@/lib/format";
 import type { TutorProfile } from "@/types";
@@ -76,7 +77,7 @@ export function TutorCard({ tutor }: { tutor: TutorProfile }) {
         </div>
 
         <Link
-          href={`/tutors/${tutor.id}`}
+          href={`/tutors/${getTutorRouteId(tutor)}`}
           className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary/90 transition-colors"
         >
           View Profile

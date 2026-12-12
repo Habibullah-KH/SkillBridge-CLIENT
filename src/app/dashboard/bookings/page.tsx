@@ -287,6 +287,10 @@ function StudentBookingsContent() {
               {bookings.map((booking) => {
                 const tutorName = booking.tutor?.user?.name || "Tutor";
                 const avatarUrl = getAvatarUrl(booking.tutor?.user);
+                const tutorRouteId =
+                  booking.tutor?.userId ||
+                  booking.tutor?.user?.id ||
+                  booking.tutorId;
                 return (
                   <tr key={booking.id} className="hover:bg-surface-container-low/40">
                     <td className="px-4 py-3.5">
@@ -298,7 +302,7 @@ function StudentBookingsContent() {
                           </AvatarFallback>
                         </Avatar>
                         <Link
-                          href={`/tutors/${booking.tutorId}`}
+                          href={`/tutors/${tutorRouteId}`}
                           className="font-medium text-sm text-on-surface hover:text-primary"
                         >
                           {tutorName}
@@ -351,7 +355,7 @@ function StudentBookingsContent() {
 
                       {booking.status === "CANCELLED" && (
                         <Link
-                          href={`/tutors/${booking.tutorId}`}
+                          href={`/tutors/${tutorRouteId}`}
                           className="font-semibold text-xs text-primary hover:underline"
                         >
                           Rebook

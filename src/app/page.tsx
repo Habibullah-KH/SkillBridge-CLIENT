@@ -24,7 +24,13 @@ import { PublicFooter } from "@/components/shared/public-footer";
 import { PublicHeader } from "@/components/shared/public-header";
 import { TutorCard, TutorCardSkeleton } from "@/components/shared/tutor-card";
 import { publicApi } from "@/lib/api";
-import { formatCurrency, getAvatarUrl, getInitials, getTutorRating } from "@/lib/format";
+import {
+  formatCurrency,
+  getAvatarUrl,
+  getInitials,
+  getTutorRating,
+  getTutorRouteId,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const POPULAR_TOPICS = ["Calculus", "Python", "Spanish", "Physics"];
@@ -214,7 +220,7 @@ export default function HomePage() {
                         </div>
                       </div>
                       <Link
-                        href={`/tutors/${spotlightTutor.id}`}
+                        href={`/tutors/${getTutorRouteId(spotlightTutor)}`}
                         className="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-semibold text-xs shrink-0 hover:opacity-90"
                       >
                         View Tutor

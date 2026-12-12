@@ -2,13 +2,17 @@ import { createAuthClient } from "better-auth/react";
 import type { UserRole } from "@/types";
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_URL || "https://skill-bridge-server-xi.vercel.app";
 
 export const APP_BASE_URL =
   process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
+export function getAppOrigin(): string {
+  return typeof window !== "undefined" ? window.location.origin : APP_BASE_URL;
+}
+
 export const authClient = createAuthClient({
-  baseURL: API_BASE_URL,
+  baseURL: getAppOrigin(),
   fetchOptions: {
     credentials: "include",
   },
@@ -27,7 +31,7 @@ export async function signUpEmailWithRole(input: SignUpInput) {
     email: input.email,
     password: input.password,
     role: input.role,
-    callbackURL: `${APP_BASE_URL}/verify-email`,
+    callbackURL: `${getAppOrigin()}/verify-email`,
   };
 
   return authClient.signUp.email(

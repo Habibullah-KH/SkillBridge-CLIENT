@@ -52,7 +52,17 @@ export function getInitials(name?: string | null): string {
 }
 
 export function getTutorRating(tutor: TutorProfile): number {
-  return Number(tutor.averageRating ?? tutor.rating ?? 0);
+  if (tutor.averageRating !== undefined && tutor.averageRating !== null) {
+    return Number(tutor.averageRating);
+  }
+  if (tutor.rating !== undefined && tutor.rating !== null) {
+    return Number(tutor.rating);
+  }
+  if (tutor.reviews && tutor.reviews.length > 0) {
+    const total = tutor.reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0);
+    return total / tutor.reviews.length;
+  }
+  return 0;
 }
 
 export function getTutorReviewCount(tutor: TutorProfile): number {
@@ -70,4 +80,8 @@ export function getTutorAvailability(tutor: TutorProfile): AvailabilitySlot[] {
 export function getAvatarUrl(entity?: { avatar?: string | null; image?: string | null } | null): string | undefined {
   const url = entity?.avatar || entity?.image;
   return url && url.trim().length > 0 ? url : undefined;
+}
+
+export function getTutorRouteId(tutor: TutorProfile): string {
+  return tutor.userId || tutor.user?.id || tutor.id;
 }

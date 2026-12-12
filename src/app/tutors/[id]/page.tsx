@@ -61,15 +61,23 @@ function TutorProfileContent() {
     enabled: Boolean(tutorId),
   });
 
+  const tutor = tutorQuery.data;
+
   const reviewsQuery = useQuery({
-    queryKey: ["tutor", tutorId, "reviews", reviewsPage],
+    queryKey: ["tutor", tutor?.id || tutorId, "reviews", reviewsPage],
     queryFn: async () =>
-      publicApi.getTutorReviews(tutorId, { page: reviewsPage, limit: 5 }),
-    enabled: Boolean(tutorId),
+      publicApi.getTutorReviews(tutor?.id || tutorId, {
+        page: reviewsPage,
+        limit: 5,
+      }),
+    enabled: Boolean(tutor && (!tutor.reviews || tutor.reviews.length === 0)),
+    retry: false,
   });
 
-  const tutor = tutorQuery.data;
-  const reviews = reviewsQuery.data?.data ?? tutor?.reviews ?? [];
+  const reviews =
+    tutor?.reviews && tutor.reviews.length > 0
+      ? tutor.reviews
+      : (reviewsQuery.data?.data ?? []);
   const reviewsMeta = reviewsQuery.data?.meta;
 
   // Booking form state

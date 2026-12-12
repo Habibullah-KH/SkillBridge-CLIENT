@@ -10,8 +10,13 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PaginationControls } from "@/components/shared/pagination-controls";
 import { BookingStatusBadge } from "@/components/shared/status-badge";
 import { AUTH_QUERY_KEY, useAuth } from "@/hooks/use-auth";
-import { bookingApi, getErrorMessage, tutorApi } from "@/lib/api";
-import { formatCurrency, formatCurrencyExact, formatSessionDate } from "@/lib/format";
+import { bookingApi, getErrorMessage, publicApi } from "@/lib/api";
+import {
+  formatCurrency,
+  formatCurrencyExact,
+  formatSessionDate,
+  getTutorRating,
+} from "@/lib/format";
 import type { Booking } from "@/types";
 
 export default function TutorDashboardPage() {
@@ -20,15 +25,27 @@ export default function TutorDashboardPage() {
   const [page, setPage] = React.useState(1);
   const [completeTarget, setCompleteTarget] = React.useState<Booking | null>(null);
 
-  const statsQuery = useQuery({
-    queryKey: ["tutor", "dashboard"],
-    queryFn: async () => (await tutorApi.getDashboard()).data,
+  const tutorProfileQuery = useQuery({
+    queryKey: ["tutor", user?.id, "dashboard-profile"],
+    queryFn: async () => {
+      try {
+        return (await publicApi.getTutorById(user!.id)).data;
+      } catch {
+        return null;
+      }
+    },
+    enabled: Boolean(user?.id),
     retry: false,
   });
+
+  const tutorProfile = tutorProfileQuery.data ?? user?.tutorProfile ?? null;
+  const hasProfile = Boolean(tutorProfile);
 
   const bookingsQuery = useQuery({
     queryKey: ["bookings", "tutor", page],
     queryFn: async () => bookingApi.getMyBookings({ page, limit: 10 }),
+    enabled: hasProfile,
+    retry: false,
   });
 
   const completeMutation = useMutation({
@@ -39,7 +56,7 @@ export default function TutorDashboardPage() {
       setCompleteTarget(null);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["bookings"] }),
-        queryClient.invalidateQueries({ queryKey: ["tutor", "dashboard"] }),
+        queryClient.invalidateQueries({ queryKey: ["tutor"] }),
         queryClient.invalidateQueries({ queryKey: AUTH_QUERY_KEY }),
       ]);
     },
@@ -48,10 +65,18 @@ export default function TutorDashboardPage() {
     },
   });
 
-  const stats = statsQuery.data;
   const bookings = bookingsQuery.data?.data ?? [];
   const meta = bookingsQuery.data?.meta;
-  const hasProfile = Boolean(user?.tutorProfile);
+
+  const completedBookings = bookings.filter((b) => b.status === "COMPLETED");
+  const upcomingBookings = bookings.filter((b) => b.status === "CONFIRMED");
+  const totalSessions = meta?.total ?? bookings.length;
+  const totalEarnings = completedBookings.reduce(
+    (sum, b) => sum + Number(b.totalPrice || 0),
+    0
+  );
+  const averageRating = tutorProfile ? getTutorRating(tutorProfile) : 0;
+  const isMetricsLoading = tutorProfileQuery.isLoading || (hasProfile && bookingsQuery.isLoading);
 
   return (
     <div className="flex flex-col gap-6">
@@ -64,7 +89,7 @@ export default function TutorDashboardPage() {
         </p>
       </div>
 
-      {!hasProfile && (
+      {!tutorProfileQuery.isLoading && !hasProfile && (
         <div className="bg-warning-container border border-warning/30 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <AlertTriangle
@@ -97,7 +122,7 @@ export default function TutorDashboardPage() {
             Total Sessions
           </span>
           <span className="font-headline text-2xl font-bold text-on-surface tabular-nums">
-            {statsQuery.isLoading ? "—" : (stats?.totalSessions ?? 0)}
+            {isMetricsLoading ? "—" : totalSessions}
           </span>
         </article>
 
@@ -106,7 +131,7 @@ export default function TutorDashboardPage() {
             Completed
           </span>
           <span className="font-headline text-2xl font-bold text-on-surface tabular-nums">
-            {statsQuery.isLoading ? "—" : (stats?.completedSessions ?? 0)}
+            {isMetricsLoading ? "—" : completedBookings.length}
           </span>
         </article>
 
@@ -115,7 +140,7 @@ export default function TutorDashboardPage() {
             Upcoming
           </span>
           <span className="font-headline text-2xl font-bold text-primary tabular-nums">
-            {statsQuery.isLoading ? "—" : (stats?.upcomingSessions ?? 0)}
+            {isMetricsLoading ? "—" : upcomingBookings.length}
           </span>
         </article>
 
@@ -124,9 +149,7 @@ export default function TutorDashboardPage() {
             Total Earnings
           </span>
           <span className="font-headline text-2xl font-bold text-on-surface tabular-nums">
-            {statsQuery.isLoading
-              ? "—"
-              : formatCurrency(stats?.totalEarnings ?? 0)}
+            {isMetricsLoading ? "—" : formatCurrency(totalEarnings)}
           </span>
         </article>
 
@@ -135,10 +158,10 @@ export default function TutorDashboardPage() {
             Average Rating
           </span>
           <span className="font-headline text-2xl font-bold text-on-surface tabular-nums flex items-center gap-1">
-            {statsQuery.isLoading
+            {tutorProfileQuery.isLoading
               ? "—"
-              : stats?.averageRating && stats.averageRating > 0
-                ? stats.averageRating.toFixed(1)
+              : averageRating > 0
+                ? averageRating.toFixed(1)
                 : "New"}
             <Star className="size-5 fill-star text-star" aria-hidden="true" />
           </span>
